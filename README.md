@@ -24,3 +24,8 @@ Mellan fulla omskolningar: skrapa sid 1 slutpriser per rumstyp, spara som `data/
 - Modellfel (MAPE test): ettor ca 8,5%, tvåor ca 11%. Enskilda värden kan avvika ca en miljon; edge över 30% bör kollas mot facit (lack, uppehållsrätt, läge) innan bud.
 - Amorteringsregler i dashboarden: LTV > 70% → 2%, 50–70% → 1%, < 50% → 0. Driftkostnad är månadsvis.
 - Kalibrering 2026-11-30 (modell med trafik-feature): ettor Östermalm +2,5%, Vasastan −2,5%, Norrmalm +5,6% (n=1); tvåor Östermalm −2,3%, Vasastan +1,3%, Norrmalm −3,7% (n=1).
+
+## Adressbaserad värdering (2026-11-30)
+- Värderaren tar en exakt gatuadress: gatan slås upp i den hårdkodade gatamappningen (data/gator.json, speglad som GATOR i canvasen) som ger område och trafiknivå automatiskt. Okända gator räknas som lugna (trafik 0) och område väljs manuellt.
+- "Lugn gata" är ingen valbar kategori längre, det är hårdkodad standard.
+- Topp Chanser och Senaste sålda visar alla områden och både ettor och tvåor.
