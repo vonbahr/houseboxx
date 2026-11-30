@@ -13046,7 +13046,7 @@ function predictValue(d, M) {
 
 function Card({ title, children }) {
   return (
-    <div style={{ background: "#161616", borderRadius: 12, padding: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.6)", border: "1px solid #2a2a2a" }}>
+    <div className="hb-card" style={{ padding: 18 }}>
       <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 15, color: "#ffdd00", textTransform: "uppercase", letterSpacing: "0.04em" }}>{title}</div>
       {children}
     </div>
@@ -13064,8 +13064,9 @@ export default function App() {
   const [rantaStr, setRantaStr] = useState("3.5");
   const [amortStr, setAmortStr] = useState("2");
   const [showInfo, setShowInfo] = useState(false);
-  const yta = Math.max(10, parseFloat(ytaStr) || 0) || 28;
-  const utrop = Math.max(0, parseInt(utropStr, 10) || 0);
+  const num = (x) => parseFloat(String(x == null ? "" : x).trim().replace(",", ".")) || 0;
+  const yta = Math.max(10, num(ytaStr)) || 28;
+  const utrop = Math.max(0, parseInt(String(utropStr).replace(/[\s,.]/g, ""), 10) || 0);
 
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
   const rumLabel = rum === 1 ? "studios" : "one-bedrooms";
@@ -13098,8 +13099,8 @@ export default function App() {
     return { ...r, pred, edge: Math.round(100 * (pred - r.utrop) / r.utrop * 10) / 10 };
   }).sort((a, b) => b.edge - a.edge);
 
-  const ranta = Math.max(0, parseFloat(rantaStr) || 0) / 100;
-  const amortPct = Math.max(0, parseFloat(amortStr) || 0) / 100;
+  const ranta = Math.max(0, num(rantaStr)) / 100;
+  const amortPct = Math.max(0, num(amortStr)) / 100;
   const ltv = (price) => {
     const loan = price * 0.85;
     const months = 30 * 12;
@@ -13110,7 +13111,7 @@ export default function App() {
   const fin = ltv(pred);
 
   return (
-    <div className="hb-pad" style={{ fontFamily: "system-ui, sans-serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
+    <div className="hb-pad" style={{ fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", system-ui, sans-serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
       <div style={{ margin: "0 0 4px", display: "flex", alignItems: "baseline", gap: 10 }}>
         <div className="hb-title" style={{ fontWeight: 800, fontSize: 30, letterSpacing: "0.02em", color: "#ffdd00", fontFamily: "Arial, Helvetica, sans-serif" }}>
           H<span>O</span>US<span style={{ display: "inline-block", transform: "rotate(-20deg)" }}>E</span>BOXX
@@ -13121,10 +13122,20 @@ export default function App() {
       </div>
       <div style={{ color: "#a0a0a0", marginBottom: 16, fontSize: 14 }}>
         One- and two-room flats in Östermalm, Vasastan and Norrmalm. Model trained on {MODEL.n} sold {rumLabel} ({MODEL.range[0]} to {MODEL.range[1]}), test error approx. {rum === 1 ? 8.5 : 11}%.{" "}
-        <span className="hb-info" style={{ color: "#ffdd00", cursor: "pointer" }} onClick={() => setShowInfo(!showInfo)}>{showInfo ? "Show less" : "Read more"}</span>
-        {showInfo && <span> Features: living area, area, sale month, area median price per m² and street traffic level. The traffic feature captures the noise discount on major arterial roads such as Valhallavägen and Sveavägen. Calibrated against the latest sales per area. Type an exact street address: the street is hard-coded to area and traffic level, unknown streets are treated as quiet. SCB no longer publishes a condominium price index, so the quarterly median of our own transaction data is used.</span>}
+        <span className="hb-info"><span className="hb-more" style={{ color: "#ffdd00" }} onClick={() => setShowInfo(!showInfo)}>{showInfo ? "Show less" : "Read more"}</span></span>
+        {showInfo && <div className="hb-more-box">Features: living area, area, sale month, area median price per m² and street traffic level. The traffic feature captures the noise discount on major arterial roads such as Valhallavägen and Sveavägen. Calibrated against the latest sales per area. Type an exact street address: the street is hard-coded to area and traffic level, unknown streets are treated as quiet. SCB no longer publishes a condominium price index, so the quarterly median of our own transaction data is used.</div>}
       </div>
-      <style>{`@media (max-width: 760px){.hb-grid{grid-template-columns:1fr !important}.hb-pad{padding:12px !important}.hb-title{font-size:24px !important}.hb-info{display:block}}`}</style>
+      <style>{`
+.hb-pad{background:radial-gradient(700px circle at 8% -5%,rgba(255,221,0,0.07),transparent 45%),radial-gradient(700px circle at 95% 15%,rgba(90,130,255,0.09),transparent 45%),#0a0a0a;background-attachment:fixed}
+.hb-card{background:rgba(28,28,30,0.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,0.12);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.35)}
+.hb-card input,.hb-card select{background:rgba(255,255,255,0.08)!important;border:1px solid rgba(255,255,255,0.14)!important;border-radius:10px;color:#f2f2f2!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hb-card input:focus,.hb-card select:focus{border-color:rgba(255,221,0,0.55)!important;outline:none}
+.hb-card input:disabled{opacity:0.6}
+.hb-more{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:999px;padding:3px 14px;margin:0 4px;font-size:13px;cursor:pointer;color:#f2f2f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s}
+.hb-more:hover{background:rgba(255,255,255,0.15)}
+.hb-more-box{margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);font-size:13px;line-height:1.55;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media (max-width: 760px){.hb-grid{grid-template-columns:1fr !important}.hb-pad{padding:12px !important}.hb-title{font-size:24px !important}.hb-info{display:block}}
+`}</style>
       <div className="hb-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 1000 }}>
         <Card title="Input">
           <label style={{ fontSize: 13, color: "#c9b900" }}>Street address</label>
