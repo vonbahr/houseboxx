@@ -13008,6 +13008,8 @@ const CALIB_ETTOR = {"_date":"2026-11-27","_month":23,"Östermalm":1.02531,"Vasa
 const CALIB_TVAOR = {"_date":"2026-11-29","_month":23,"Vasastan":1.01269,"Östermalm":0.97728,"Norrmalm":0.96331};
 
 const OMRADEN = ["Östermalm", "Vasastan", "Norrmalm"];
+const GATOR = {"Jungfrugatan":[0,0],"Norrbackagatan":[1,0],"Sveavägen":[1,2],"Alfhild Tamms Gata":[1,0],"Banérgatan":[0,0],"Vikingagatan":[1,0],"Kommendörsgatan":[0,0],"Surbrunnsgatan":[1,0],"Västmannagatan":[1,0],"Tulegatan":[1,0],"Upplandsgatan":[1,1],"Tomtebogatan":[1,0],"Kammakargatan":[1,0],"Torsgatan":[1,1],"Hagagatan":[1,0],"Roslagsgatan":[1,0],"Karlavägen":[0,1],"Grev Magnigatan":[0,0],"Birkagatan":[1,0],"Nybrogatan":[0,0],"Tegnérgatan":[1,0],"Karlbergsvägen":[1,1],"Dalagatan":[1,0],"Styrmansgatan":[0,0],"Dannemoragatan":[1,0],"Valfrid Palmgrens Gata":[1,0],"David Bagares Gata":[2,0],"Rådmansgatan":[1,0],"Drejargatan":[1,0],"Vulcanusgatan":[1,0],"Hagaesplanaden":[1,0],"Valhallavägen":[0,2],"Döbelnsgatan":[1,1],"Vanadisvägen":[1,0],"Atlasgatan":[1,0],"Frejgatan":[1,0],"Ynglingagatan":[1,0],"Birger Jarlsgatan":[0,1],"Olof Palmes gata":[1,0],"Östermalmsgatan":[0,0],"Norrtullsgatan":[1,1],"Luntmakargatan":[1,0],"Robert Almströmsgatan":[1,0],"Sankt Eriksgatan":[1,2],"Falugatan":[1,0],"Rörstrandsgatan":[1,0],"Wallingatan":[1,0],"Artillerigatan":[0,0],"Storgatan":[0,0],"Linnégatan":[0,0],"Bråvallagatan":[1,0],"Gästrikegatan":[1,0],"Gumshornsgatan":[0,0],"Odengatan":[1,1],"Nina Einhorns Gata":[1,0],"Skeppargatan":[0,0],"Emmy Rappes gata":[1,0],"Völundsgatan":[1,0],"Grevgatan":[0,0],"Teknologgatan":[1,0],"Klara norra kyrkogata":[2,0],"Sigtunagatan":[1,0],"Tre liljor":[1,0],"Kungstensgatan":[1,0],"Observatoriegatan":[1,0],"Cardellgatan":[0,0],"Ingemarsgatan":[1,0],"Markvardsgatan":[1,0],"Gyllenstiernsgatan":[0,0],"Wittstocksgatan":[0,0],"Grev Turegatan":[0,0],"Rehnsgatan":[1,0],"Brahegatan":[0,0],"Gävlegatan":[1,0],"Holländargatan":[1,0],"Narvavägen":[0,1],"Rödabergsbrinken":[1,0],"Snickarbacken":[2,0],"Idungatan":[1,0],"Sibyllegatan":[0,0],"Drottninghusgränd":[1,0],"Stureparken":[0,0],"Torbjörn Klockares gata":[1,0],"Eriksbergsgatan":[0,0],"Villagatan":[0,0],"Rödabergsgatan":[1,0],"Drottninggatan":[2,0],"Karlaplan":[0,0],"Engelbrektsgatan":[0,0],"Sankt Eriksplan":[1,0],"Floragatan":[0,0],"Atlasmuren":[1,0],"Värtavägen":[0,0],"Sonja Kovalevskys Gata":[1,0],"Hälsingegatan":[1,0],"Riddargatan":[0,0],"Ninni Kronbergs Gata":[1,0],"Oxenstiernsgatan":[0,0],"Majorsgatan":[0,0],"Lill-Jans plan":[0,0],"Vegagatan":[1,0],"Östermalmstorg":[0,0],"Norra Stationsgatan":[1,0],"Regeringsgatan":[2,1],"Olofsgatan":[2,0],"Sturegatan":[0,0],"Bältgatan":[0,0],"Adolf Fredriks kyrkogata":[2,0],"Danderydsgatan":[0,0],"Anna Steckséns Gata":[1,0],"Hedemoratäppan":[1,0],"Kadettgatan":[1,0],"Heimdalsgatan":[1,0],"Torsplan":[1,0],"Väringgatan":[1,0],"Kaptensgatan":[0,0],"Fryxellsgatan":[0,0],"Vidargatan":[1,0],"Nybergsgatan":[0,0],"Maria Aspmans Gata":[1,0],"Smala gränd":[0,0],"Vanadisplan":[1,0],"Johannesgatan":[1,0],"Strandvägen":[0,1],"Medevigatan":[1,0],"Runebergsgatan":[0,0],"Västeråsgatan":[1,0],"Tyskbagargatan":[0,0],"Tunnelgatan":[2,0],"Ulrikagatan":[0,0],"Hälsingehöjden":[1,0],"Lilla Bantorget":[1,0],"Johannes plan":[2,0],"Adress saknas":[1,0],"Hagagränd":[1,0],"Blekholmsterrassen":[2,0],"Herkulesgatan":[2,0],"Erik Dahlbergsallén":[0,0],"Iversonsgatan":[0,0],"Lützengatan":[0,0],"Torsgränd":[1,0],"Uggelviksgatan":[0,0],"Lovisagatan":[0,0],"Lodgatan":[0,0],"Humlegårdsgatan":[0,0]};
+
 const MONTH_NOW = 23; // 2026-11
 
 const fmt = (n) => new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 }).format(Math.round(n));
@@ -13056,34 +13058,38 @@ const inp = { width: "100%", padding: 8, borderRadius: 8, border: "1px solid #3a
 export default function App() {
   const [rum, setRum] = useState(1);
   const [omrade, setOmrade] = useState("Vasastan");
-  const [trafikNiva, setTrafikNiva] = useState(0);
+  const [adress, setAdress] = useState("");
   const [yta, setYta] = useState(28);
   const [utrop, setUtrop] = useState(3500000);
 
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
-  const COMPS = rum === 1 ? COMPS_ETTOR : COMPS_TVAOR;
-  const RANK = rum === 1 ? RANK_ETTOR : RANK_TVAOR;
   const rumLabel = rum === 1 ? "ettor" : "tvåor";
   const CALIB = rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
 
-  const pred = useMemo(() => predictValue({ omrade, yta, utrop, trafik: trafikNiva }, MODEL) * (CALIB[omrade] || 1), [omrade, yta, utrop, rum, trafikNiva]);
+  const gata = (() => { const m = (adress || "").trim().match(/^([^\d]+?)\s*\d/); return m ? m[1].trim() : null; })();
+  const gataInfo = gata ? GATOR[gata] : null;
+  const trafikNiva = gataInfo ? gataInfo[1] : 0;
+  const effOmrade = gataInfo ? OMRADEN[gataInfo[0]] : omrade;
+
+  const pred = useMemo(() => predictValue({ omrade: effOmrade, yta, utrop, trafik: trafikNiva }, MODEL) * (CALIB[effOmrade] || 1), [effOmrade, yta, utrop, rum, trafikNiva]);
   const edge = 100 * (pred - utrop) / utrop;
   const predKvm = pred / yta;
   const utropKvm = utrop / yta;
 
   const trendRows = useMemo(() => {
-    const t = MODEL.trend[omrade] || {};
+    const t = MODEL.trend[effOmrade] || {};
     const qs = Object.keys(t).sort();
     const first = t[qs[0]], last = t[qs[qs.length - 1]];
     return { qs, t, dev: 100 * (last - first) / first };
-  }, [omrade, rum]);
+  }, [effOmrade, rum]);
 
-  const compsArea = COMPS.filter(c => c.o === omrade).slice(0, 10);
-  const compFels = compsArea.map(c => c.fel).slice().sort((a, b) => a - b);
-  const compMedel = compsArea.length ? compsArea.reduce((s, c) => s + c.fel, 0) / compsArea.length : 0;
+  const compsAll = [...COMPS_ETTOR.map(c => ({ ...c, rum: 1 })), ...COMPS_TVAOR.map(c => ({ ...c, rum: 2 }))].sort((a, b) => (b.d || "").localeCompare(a.d || ""));
+  const compFels = compsAll.map(c => c.fel).slice().sort((a, b) => a - b);
+  const compMedel = compsAll.length ? compsAll.reduce((s, c) => s + c.fel, 0) / compsAll.length : 0;
   const compMedian = compFels.length ? (compFels.length % 2 ? compFels[(compFels.length - 1) / 2] : (compFels[compFels.length / 2 - 1] + compFels[compFels.length / 2]) / 2) : 0;
-  const rankArea = RANK.filter(r => r.omrade === omrade).map(r => {
-    const pred = Math.round(r.pred * (CALIB[r.omrade] || 1));
+  const rankAll = [...RANK_ETTOR.map(r => ({ ...r, rum: 1 })), ...RANK_TVAOR.map(r => ({ ...r, rum: 2 }))].map(r => {
+    const C = r.rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
+    const pred = Math.round(r.pred * (C[r.omrade] || 1));
     return { ...r, pred, edge: Math.round(100 * (pred - r.utrop) / r.utrop * 10) / 10 };
   }).sort((a, b) => b.edge - a.edge);
 
@@ -13109,26 +13115,26 @@ export default function App() {
         </div>
       </div>
       <div style={{ color: "#a0a0a0", marginBottom: 16, fontSize: 14 }}>
-        Ettor och tvåor i Östermalm, Vasastan och Norrmalm. Vald modell tränad på {MODEL.n} sålda {rumLabel} ({MODEL.range[0]} till {MODEL.range[1]}), testfel ca {rum === 1 ? 8.5 : 11}%. Features: boarea, område, säljemånad, områdets medianpris och gatans trafikbelastning. Trafikfeaturen fångar bullerrabatten på stora utfartleder som Valhallavägen och Sveavägen. Kalibreras mot de senaste försäljningarna per område. SCB publicerar inte längre bostadsrättsprisindex, därför används den egna transaktionsdatans kvartalsmedian.
+        Ettor och tvåor i Östermalm, Vasastan och Norrmalm. Vald modell tränad på {MODEL.n} sålda {rumLabel} ({MODEL.range[0]} till {MODEL.range[1]}), testfel ca {rum === 1 ? 8.5 : 11}%. Features: boarea, område, säljemånad, områdets medianpris och gatans trafikbelastning. Trafikfeaturen fångar bullerrabatten på stora utfartleder som Valhallavägen och Sveavägen. Kalibreras mot de senaste försäljningarna per område. Skriv in en exakt adress i värderaren: gatan är hårdkodad mot område och trafiknivå, okända gator räknas som lugna. SCB publicerar inte längre bostadsrättsprisindex, därför används den egna transaktionsdatans kvartalsmedian.
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 1000 }}>
         <Card title="Indata">
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Gatuadress</label>
+          <input type="text" value={adress} placeholder="t.ex. Valhallavägen 100" onChange={e => { const v = e.target.value; setAdress(v); const m = v.trim().match(/^([^\d]+?)\s*\d/); const gi = m ? GATOR[m[1].trim()] : null; if (gi) setOmrade(OMRADEN[gi[0]]); }} style={inp} />
+          <div style={{ height: 4 }} />
+          <div style={{ fontSize: 12, color: gataInfo ? "#c9b900" : "#8a8a8a" }}>
+            {gataInfo ? `Igenkänd: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "stor utfartled" : gataInfo[1] === 1 ? "trafikerad gata" : "lugn gata"}` : adress ? "Okänd gata: område väljs manuellt och gatan räknas som lugn" : "Skriv gatunamn med gatunummer, t.ex. Valhallavägen 100"}
+          </div>
+          <div style={{ height: 8 }} />
           <label style={{ fontSize: 13, color: "#c9b900" }}>Antal rum</label>
           <select value={rum} onChange={e => { const r = +e.target.value; setRum(r); setYta(r === 1 ? 28 : 52); }} style={inp}>
             <option value={1}>1 rum (etta)</option>
             <option value={2}>2 rum (tvåa)</option>
           </select>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Område</label>
-          <select value={omrade} onChange={e => setOmrade(e.target.value)} style={inp}>
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Område {gataInfo ? "(sätts av adressen)" : ""}</label>
+          <select value={effOmrade} disabled={!!gataInfo} onChange={e => setOmrade(e.target.value)} style={{ ...inp, opacity: gataInfo ? 0.6 : 1 }}>
             {OMRADEN.map(o => <option key={o}>{o}</option>)}
-          </select>
-          <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Gatans trafik</label>
-          <select value={trafikNiva} onChange={e => setTrafikNiva(+e.target.value)} style={inp}>
-            <option value={0}>Lugn gata</option>
-            <option value={1}>Trafikerad gata</option>
-            <option value={2}>Stor utfartled</option>
           </select>
           <div style={{ height: 8 }} />
           <label style={{ fontSize: 13, color: "#c9b900" }}>Boarea (m²)</label>
@@ -13145,7 +13151,7 @@ export default function App() {
             {edge > 0 ? "+" : ""}{edge.toFixed(1)}% vs utrop
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Kalibrering mot senaste försäljningar: x{CALIB[omrade] ? CALIB[omrade].toFixed(3) : 1} ({CALIB[omrade] ? ((CALIB[omrade] - 1) * 100).toFixed(1) : 0}%)
+            Kalibrering mot senaste försäljningar: x{CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1} ({CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0}%)
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: "#a0a0a0" }}>
             Områdets trend sedan 2025K2: {trendRows.dev > 0 ? "+" : ""}{trendRows.dev.toFixed(1)}% (median kr/m² per kvartal: {trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | ")})
@@ -13155,33 +13161,35 @@ export default function App() {
           </div>
         </Card>
 
-        <Card title={`Topp Chanser — till salu i ${omrade}`}>
+        <Card title="Topp Chanser — till salu (alla områden)">
           <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Utrop</th><th>Modell</th><th>Edge</th></tr></thead>
+            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Rum</th><th>Utrop</th><th>Modell</th><th>Edge</th></tr></thead>
             <tbody>
-              {rankArea.slice(0, 10).map((r, i) => (
+              {rankAll.slice(0, 10).map((r, i) => (
                 <tr key={i} style={{ borderTop: "1px solid #2a2a2a" }}>
-                  <td style={{ padding: "4px 0" }}>{r.addr} <span style={{ color: "#8a8a8a" }}>({r.yta} m²)</span></td>
+                  <td style={{ padding: "4px 0" }}>{r.addr} <span style={{ color: "#8a8a8a" }}>({r.omrade}, {r.yta} m²)</span></td>
+                  <td>{r.rum}</td>
                   <td>{fmt(r.utrop)}</td>
                   <td>{fmt(r.pred)}</td>
                   <td style={{ color: r.edge > 3 ? "#ffdd00" : r.edge < -3 ? "#ff6b5e" : "#a0a0a0", fontWeight: 600 }}>{r.edge > 0 ? "+" : ""}{r.edge}%</td>
                 </tr>
               ))}
-              {rankArea.length === 0 && <tr><td colSpan={4}>Inga objekt till salu i området just nu.</td></tr>}
+              {rankAll.length === 0 && <tr><td colSpan={5}>Inga objekt till salu just nu.</td></tr>}
             </tbody>
           </table>
         </Card>
 
-        <Card title={`Senaste sålda (10) — ${omrade}`}>
+        <Card title="Senaste sålda (10) — alla områden">
           <div style={{ marginBottom: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Modellfel vs slutpris: medel {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% (negativt = modellen övervärderar)
+            Modellfel vs slutpris ({compsAll.length} objekt, ettor och tvåor): medel {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% (negativt = modellen övervärderar)
           </div>
           <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Slutpris</th><th>Modell</th><th>Fel</th><th>Datum</th></tr></thead>
+            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Rum</th><th>Slutpris</th><th>Modell</th><th>Fel</th><th>Datum</th></tr></thead>
             <tbody>
-              {compsArea.map((c, i) => (
+              {compsAll.slice(0, 10).map((c, i) => (
                 <tr key={i} style={{ borderTop: "1px solid #2a2a2a" }}>
-                  <td style={{ padding: "4px 0" }}>{c.a} <span style={{ color: "#8a8a8a" }}>({c.y} m²)</span></td>
+                  <td style={{ padding: "4px 0" }}>{c.a} <span style={{ color: "#8a8a8a" }}>({c.o}, {c.y} m²)</span></td>
+                  <td>{c.rum}</td>
                   <td>{fmt(c.p)}</td>
                   <td>{fmt(c.pred)}</td>
                   <td style={{ color: c.fel > 3 ? "#0a7d33" : c.fel < -3 ? "#c0261f" : "#8a8a8a", fontWeight: 600 }}>{c.fel > 0 ? "+" : ""}{c.fel.toFixed(1)}%</td>
