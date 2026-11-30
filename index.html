@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Houseboxx Värderare</title>
+<title>Houseboxx Valuator</title>
 <script>
 /**
  * @license React
@@ -15028,10 +15028,10 @@ const GATOR = {
 };
 const MONTH_NOW = 23; // 2026-11
 
-const fmt = n => new Intl.NumberFormat("sv-SE", {
+const fmt = n => new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0
 }).format(Math.round(n));
-const kr = n => fmt(n) + " kr";
+const kr = n => fmt(n) + " SEK";
 function predictValue(d, M) {
   const f = {
     living_area: d.yta || NaN,
@@ -15102,10 +15102,13 @@ function App() {
   const [adress, setAdress] = useState("");
   const [ytaStr, setYtaStr] = useState("28");
   const [utropStr, setUtropStr] = useState("3500000");
+  const [rantaStr, setRantaStr] = useState("3.5");
+  const [amortStr, setAmortStr] = useState("2");
+  const [showInfo, setShowInfo] = useState(false);
   const yta = Math.max(10, parseFloat(ytaStr) || 0) || 28;
   const utrop = Math.max(0, parseInt(utropStr, 10) || 0);
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
-  const rumLabel = rum === 1 ? "ettor" : "tvåor";
+  const rumLabel = rum === 1 ? "studios" : "one-bedrooms";
   const CALIB = rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
   const gata = (() => {
     const m = (adress || "").trim().match(/^([^\d]+?)\s*\d/);
@@ -15159,22 +15162,22 @@ function App() {
       edge: Math.round(100 * (pred - r.utrop) / r.utrop * 10) / 10
     };
   }).sort((a, b) => b.edge - a.edge);
+  const ranta = Math.max(0, parseFloat(rantaStr) || 0) / 100;
+  const amortPct = Math.max(0, parseFloat(amortStr) || 0) / 100;
   const ltv = price => {
     const loan = price * 0.85;
-    const r = 0.035,
-      amort = loan / (price * 0.85) > 0.7 ? 0.02 : 0.01;
     const months = 30 * 12;
-    const m = loan * r / 12;
-    const tot = loan * (1 + r) ** months;
-    const pay = tot * r / 12 / ((1 + r) ** months - 1);
+    const tot = loan * (1 + ranta) ** months;
+    const pay = ranta > 0 ? tot * ranta / 12 / ((1 + ranta) ** months - 1) : loan / months;
     return {
       loan,
-      pay: pay + loan * amort / 12,
-      amort: loan * amort / 12
+      pay: pay + loan * amortPct / 12,
+      amort: loan * amortPct / 12
     };
   };
   const fin = ltv(pred);
   return /*#__PURE__*/React.createElement("div", {
+    className: "hb-pad",
     style: {
       fontFamily: "system-ui, sans-serif",
       background: "#0a0a0a",
@@ -15190,6 +15193,7 @@ function App() {
       gap: 10
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "hb-title",
     style: {
       fontWeight: 800,
       fontSize: 30,
@@ -15210,13 +15214,21 @@ function App() {
       color: "#f2f2f2",
       textTransform: "uppercase"
     }
-  }, "Värderare")), /*#__PURE__*/React.createElement("div", {
+  }, "Valuator")), /*#__PURE__*/React.createElement("div", {
     style: {
       color: "#a0a0a0",
       marginBottom: 16,
       fontSize: 14
     }
-  }, "Ettor och tvåor i Östermalm, Vasastan och Norrmalm. Vald modell tränad på ", MODEL.n, " sålda ", rumLabel, " (", MODEL.range[0], " till ", MODEL.range[1], "), testfel ca ", rum === 1 ? 8.5 : 11, "%. Features: boarea, område, säljemånad, områdets medianpris och gatans trafikbelastning. Trafikfeaturen fångar bullerrabatten på stora utfartleder som Valhallavägen och Sveavägen. Kalibreras mot de senaste försäljningarna per område. Skriv in en exakt adress i värderaren: gatan är hårdkodad mot område och trafiknivå, okända gator räknas som lugna. SCB publicerar inte längre bostadsrättsprisindex, därför används den egna transaktionsdatans kvartalsmedian."), /*#__PURE__*/React.createElement("div", {
+  }, "One- and two-room flats in Östermalm, Vasastan and Norrmalm. Model trained on ", MODEL.n, " sold ", rumLabel, " (", MODEL.range[0], " to ", MODEL.range[1], "), test error approx. ", rum === 1 ? 8.5 : 11, "%.", " ", /*#__PURE__*/React.createElement("span", {
+    className: "hb-info",
+    style: {
+      color: "#ffdd00",
+      cursor: "pointer"
+    },
+    onClick: () => setShowInfo(!showInfo)
+  }, showInfo ? "Show less" : "Read more"), showInfo && /*#__PURE__*/React.createElement("span", null, " Features: living area, area, sale month, area median price per m² and street traffic level. The traffic feature captures the noise discount on major arterial roads such as Valhallavägen and Sveavägen. Calibrated against the latest sales per area. Type an exact street address: the street is hard-coded to area and traffic level, unknown streets are treated as quiet. SCB no longer publishes a condominium price index, so the quarterly median of our own transaction data is used.")), /*#__PURE__*/React.createElement("style", null, `@media (max-width: 760px){.hb-grid{grid-template-columns:1fr !important}.hb-pad{padding:12px !important}.hb-title{font-size:24px !important}.hb-info{display:block}}`), /*#__PURE__*/React.createElement("div", {
+    className: "hb-grid",
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr",
@@ -15224,16 +15236,16 @@ function App() {
       maxWidth: 1000
     }
   }, /*#__PURE__*/React.createElement(Card, {
-    title: "Indata"
+    title: "Input"
   }, /*#__PURE__*/React.createElement("label", {
     style: {
       fontSize: 13,
       color: "#c9b900"
     }
-  }, "Gatuadress"), /*#__PURE__*/React.createElement("input", {
+  }, "Street address"), /*#__PURE__*/React.createElement("input", {
     type: "text",
     value: adress,
-    placeholder: "t.ex. Valhallavägen 100",
+    placeholder: "e.g. Valhallavägen 100",
     onChange: e => {
       const v = e.target.value;
       setAdress(v);
@@ -15251,7 +15263,7 @@ function App() {
       fontSize: 12,
       color: gataInfo ? "#c9b900" : "#8a8a8a"
     }
-  }, gataInfo ? `Igenkänd: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "stor utfartled" : gataInfo[1] === 1 ? "trafikerad gata" : "lugn gata"}` : adress ? "Okänd gata: område väljs manuellt och gatan räknas som lugn" : "Skriv gatunamn med gatunummer, t.ex. Valhallavägen 100"), /*#__PURE__*/React.createElement("div", {
+  }, gataInfo ? `Recognised: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "major arterial road" : gataInfo[1] === 1 ? "busy street" : "quiet street"}` : adress ? "Unknown street: area is set manually and the street is treated as quiet" : "Enter street name with number, e.g. Valhallavägen 100"), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 8
     }
@@ -15260,7 +15272,7 @@ function App() {
       fontSize: 13,
       color: "#c9b900"
     }
-  }, "Antal rum"), /*#__PURE__*/React.createElement("select", {
+  }, "Rooms"), /*#__PURE__*/React.createElement("select", {
     value: rum,
     onChange: e => {
       const r = +e.target.value;
@@ -15270,9 +15282,9 @@ function App() {
     style: inp
   }, /*#__PURE__*/React.createElement("option", {
     value: 1
-  }, "1 rum (etta)"), /*#__PURE__*/React.createElement("option", {
+  }, "1 room (studio)"), /*#__PURE__*/React.createElement("option", {
     value: 2
-  }, "2 rum (tvåa)")), /*#__PURE__*/React.createElement("div", {
+  }, "2 rooms (one-bedroom)")), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 8
     }
@@ -15281,7 +15293,7 @@ function App() {
       fontSize: 13,
       color: "#c9b900"
     }
-  }, "Område ", gataInfo ? "(sätts av adressen)" : ""), /*#__PURE__*/React.createElement("select", {
+  }, "Area ", gataInfo ? "(set by address)" : ""), /*#__PURE__*/React.createElement("select", {
     value: effOmrade,
     disabled: !!gataInfo,
     onChange: e => setOmrade(e.target.value),
@@ -15300,7 +15312,7 @@ function App() {
       fontSize: 13,
       color: "#c9b900"
     }
-  }, "Boarea (m²)"), /*#__PURE__*/React.createElement("input", {
+  }, "Living area (m²)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
     inputMode: "decimal",
     value: ytaStr,
@@ -15315,14 +15327,48 @@ function App() {
       fontSize: 13,
       color: "#c9b900"
     }
-  }, "Utropspris (kr)"), /*#__PURE__*/React.createElement("input", {
+  }, "Asking price (SEK)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
     inputMode: "numeric",
     value: utropStr,
     onChange: e => setUtropStr(e.target.value),
     style: inp
-  })), /*#__PURE__*/React.createElement(Card, {
-    title: "Värdering"
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 8
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: 13,
+      color: "#c9b900"
+    }
+  }, "Interest rate (%)"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "decimal",
+    step: "0.1",
+    value: rantaStr,
+    onChange: e => setRantaStr(e.target.value),
+    style: inp
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: 13,
+      color: "#c9b900"
+    }
+  }, "Amortisation (%)"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "decimal",
+    step: "0.1",
+    value: amortStr,
+    onChange: e => setAmortStr(e.target.value),
+    style: inp
+  })))), /*#__PURE__*/React.createElement(Card, {
+    title: "Valuation"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 28,
@@ -15333,33 +15379,33 @@ function App() {
       color: "#a0a0a0",
       fontSize: 14
     }
-  }, fmt(predKvm), " kr/m² (modell) mot ", fmt(utropKvm), " kr/m² (utrop)"), /*#__PURE__*/React.createElement("div", {
+  }, fmt(predKvm), " SEK/m² (model) vs ", fmt(utropKvm), " SEK/m² (asking)"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
       fontSize: 20,
       fontWeight: 600,
       color: edge > 3 ? "#ffdd00" : edge < -3 ? "#ff6b5e" : "#a0a0a0"
     }
-  }, edge > 0 ? "+" : "", edge.toFixed(1), "% vs utrop"), /*#__PURE__*/React.createElement("div", {
+  }, edge > 0 ? "+" : "", edge.toFixed(1), "% vs asking price"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
       fontSize: 13,
       color: "#a0a0a0"
     }
-  }, "Kalibrering mot senaste försäljningar: x", CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1, " (", CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0, "%)"), /*#__PURE__*/React.createElement("div", {
+  }, "Calibration against latest sales: x", CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1, " (", CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0, "%)"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
       fontSize: 13,
       color: "#a0a0a0"
     }
-  }, "Områdets trend sedan 2025K2: ", trendRows.dev > 0 ? "+" : "", trendRows.dev.toFixed(1), "% (median kr/m² per kvartal: ", trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | "), ")"), /*#__PURE__*/React.createElement("div", {
+  }, "Area trend since 2025Q2: ", trendRows.dev > 0 ? "+" : "", trendRows.dev.toFixed(1), "% (median SEK/m² per quarter: ", trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | "), ")"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
       fontSize: 13,
       color: "#a0a0a0"
     }
-  }, "Vid 85% belåning: månadskostnad ca ", kr(fin.pay), " (ränta 3,5%, amortering 2%)")), /*#__PURE__*/React.createElement(Card, {
-    title: "Topp Chanser — till salu (alla områden)"
+  }, "At 85% loan-to-value: monthly cost approx. ", kr(fin.pay), " (rate ", (ranta * 100).toFixed(1), "%, amortisation ", (amortPct * 100).toFixed(1), "%, 30-year annuity)")), /*#__PURE__*/React.createElement(Card, {
+    title: "Top Opportunities — for sale (all areas)"
   }, /*#__PURE__*/React.createElement("table", {
     style: {
       width: "100%",
@@ -15371,7 +15417,7 @@ function App() {
       textAlign: "left",
       color: "#a0a0a0"
     }
-  }, /*#__PURE__*/React.createElement("th", null, "Adress"), /*#__PURE__*/React.createElement("th", null, "Rum"), /*#__PURE__*/React.createElement("th", null, "Utrop"), /*#__PURE__*/React.createElement("th", null, "Modell"), /*#__PURE__*/React.createElement("th", null, "Edge"))), /*#__PURE__*/React.createElement("tbody", null, rankAll.slice(0, 10).map((r, i) => /*#__PURE__*/React.createElement("tr", {
+  }, /*#__PURE__*/React.createElement("th", null, "Address"), /*#__PURE__*/React.createElement("th", null, "Rooms"), /*#__PURE__*/React.createElement("th", null, "Asking"), /*#__PURE__*/React.createElement("th", null, "Model"), /*#__PURE__*/React.createElement("th", null, "Edge"))), /*#__PURE__*/React.createElement("tbody", null, rankAll.slice(0, 10).map((r, i) => /*#__PURE__*/React.createElement("tr", {
     key: i,
     style: {
       borderTop: "1px solid #2a2a2a"
@@ -15391,15 +15437,15 @@ function App() {
     }
   }, r.edge > 0 ? "+" : "", r.edge, "%"))), rankAll.length === 0 && /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
     colSpan: 5
-  }, "Inga objekt till salu just nu."))))), /*#__PURE__*/React.createElement(Card, {
-    title: "Senaste sålda (10) — alla områden"
+  }, "No objects for sale right now."))))), /*#__PURE__*/React.createElement(Card, {
+    title: "Latest Sales (10) — all areas"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 8,
       fontSize: 13,
       color: "#a0a0a0"
     }
-  }, "Modellfel vs slutpris (", compsAll.length, " objekt, ettor och tvåor): medel ", compMedel > 0 ? "+" : "", compMedel.toFixed(1), "% | median ", compMedian > 0 ? "+" : "", compMedian.toFixed(1), "% (negativt = modellen övervärderar)"), /*#__PURE__*/React.createElement("table", {
+  }, "Model error vs closing price (", compsAll.length, " objects, studios and one-bedrooms): mean ", compMedel > 0 ? "+" : "", compMedel.toFixed(1), "% | median ", compMedian > 0 ? "+" : "", compMedian.toFixed(1), "% (negative = the model overvalues)"), /*#__PURE__*/React.createElement("table", {
     style: {
       width: "100%",
       fontSize: 13,
@@ -15410,7 +15456,7 @@ function App() {
       textAlign: "left",
       color: "#a0a0a0"
     }
-  }, /*#__PURE__*/React.createElement("th", null, "Adress"), /*#__PURE__*/React.createElement("th", null, "Rum"), /*#__PURE__*/React.createElement("th", null, "Slutpris"), /*#__PURE__*/React.createElement("th", null, "Modell"), /*#__PURE__*/React.createElement("th", null, "Fel"), /*#__PURE__*/React.createElement("th", null, "Datum"))), /*#__PURE__*/React.createElement("tbody", null, compsAll.slice(0, 10).map((c, i) => /*#__PURE__*/React.createElement("tr", {
+  }, /*#__PURE__*/React.createElement("th", null, "Address"), /*#__PURE__*/React.createElement("th", null, "Rooms"), /*#__PURE__*/React.createElement("th", null, "Closing price"), /*#__PURE__*/React.createElement("th", null, "Model"), /*#__PURE__*/React.createElement("th", null, "Error"), /*#__PURE__*/React.createElement("th", null, "Date"))), /*#__PURE__*/React.createElement("tbody", null, compsAll.slice(0, 10).map((c, i) => /*#__PURE__*/React.createElement("tr", {
     key: i,
     style: {
       borderTop: "1px solid #2a2a2a"
@@ -15435,7 +15481,7 @@ function App() {
       color: "#a0a0a0",
       maxWidth: 1000
     }
-  }, /*#__PURE__*/React.createElement("div", null, "Senast uppdaterad: träning ", MODEL.range[1], " (", MODEL.n, " sålda ", rumLabel, "), kalibrering ", CALIB._date, ". Värden är frysta till detta datum; klicka nedan för aktuell marknad och justera manuellt vid behov."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", null, "Last updated: training ", MODEL.range[1], " (", MODEL.n, " sold ", rumLabel, "), calibration ", CALIB._date, ". Values are frozen at this date; click below for the current market and adjust manually as needed."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 6,
       display: "flex",
@@ -15449,14 +15495,14 @@ function App() {
     style: {
       color: "#ffdd00"
     }
-  }, "Booli slutpriser (", rumLabel, ") ↗"), /*#__PURE__*/React.createElement("a", {
+  }, "Booli closing prices (", rumLabel, ") ↗"), /*#__PURE__*/React.createElement("a", {
     href: `https://www.booli.se/sok/till-salu?areaIds=115348,115350,115349&objectType=L%C3%A4genhet&minRooms=${rum}&maxRooms=${rum}`,
     target: "_blank",
     rel: "noreferrer",
     style: {
       color: "#ffdd00"
     }
-  }, "Booli till salu (", rumLabel, ") ↗"))));
+  }, "Booli for sale (", rumLabel, ") ↗"))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 </script>
