@@ -13047,13 +13047,13 @@ function predictValue(d, M) {
 function Card({ title, children }) {
   return (
     <div className="hb-card" style={{ padding: 18 }}>
-      <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 17, color: "#ffdd00", textTransform: "uppercase", letterSpacing: "0.04em" }}>{title}</div>
+      <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 14, color: "#ffdd00", textTransform: "uppercase", letterSpacing: "0.04em" }}>{title}</div>
       {children}
     </div>
   );
 }
 
-const inp = { width: "100%", padding: 10, borderRadius: 10, border: "1px solid #3a3a3a", background: "#0d0d0d", color: "#f2f2f2", fontSize: 16, boxSizing: "border-box" };
+const inp = { width: "100%", padding: 10, borderRadius: 10, border: "1px solid #3a3a3a", background: "#0d0d0d", color: "#f2f2f2", fontSize: 14, boxSizing: "border-box" };
 
 export default function App() {
   const [rum, setRum] = useState(1);
@@ -13111,12 +13111,12 @@ export default function App() {
   const fin = ltv(pred);
 
   return (
-    <div className="hb-pad" style={{ fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", system-ui, sans-serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
+    <div className="hb-pad" style={{ fontFamily: "\"UnifrakturMaguntia\", \"Fraktur\", serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
       <div style={{ margin: "0 0 4px", display: "flex", alignItems: "baseline", gap: 10 }}>
         <div className="hb-title" style={{ fontWeight: 800, fontSize: 30, letterSpacing: "0.02em", color: "#ffdd00", fontFamily: "Arial, Helvetica, sans-serif" }}>
           H<span>O</span>US<span style={{ display: "inline-block", transform: "rotate(-20deg)" }}>E</span>BOXX
         </div>
-        <div style={{ fontWeight: 600, fontSize: 15, letterSpacing: "0.28em", color: "#f2f2f2", textTransform: "uppercase" }}>
+        <div style={{ fontWeight: 600, fontSize: 14, letterSpacing: "0.28em", color: "#f2f2f2", textTransform: "uppercase" }}>
           Valuator
         </div>
       </div>
@@ -13133,48 +13133,38 @@ export default function App() {
 `}</style>
       <div className="hb-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 1000 }}>
         <Card title="Input">
-          <label style={{ fontSize: 15, color: "#c9b900" }}>Street address</label>
+          <label style={{ fontSize: 14, color: "#c9b900" }}>Street address</label>
           <input type="text" value={adress} placeholder="e.g. Valhallavägen 100" onChange={e => { const v = e.target.value; setAdress(v); const m = v.trim().match(/^([^\d]+?)\s*\d/); const gi = m ? GATOR[m[1].trim()] : null; if (gi) setOmrade(OMRADEN[gi[0]]); }} style={inp} />
           <div style={{ height: 4 }} />
           <div style={{ fontSize: 14, color: gataInfo ? "#c9b900" : "#8a8a8a" }}>
             {gataInfo ? `Recognised: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "major arterial road" : gataInfo[1] === 1 ? "busy street" : "quiet street"}` : adress ? "Unknown street: area is set manually and the street is treated as quiet" : "Enter street name with number, e.g. Valhallavägen 100"}
           </div>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 15, color: "#c9b900" }}>Rooms</label>
+          <label style={{ fontSize: 14, color: "#c9b900" }}>Rooms</label>
           <select value={rum} onChange={e => { const r = +e.target.value; setRum(r); setYtaStr(r === 1 ? "28" : "52"); }} style={inp}>
             <option value={1}>1 room (studio)</option>
             <option value={2}>2 rooms (one-bedroom)</option>
           </select>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 15, color: "#c9b900" }}>Area {gataInfo ? "(set by address)" : ""}</label>
+          <label style={{ fontSize: 14, color: "#c9b900" }}>Area {gataInfo ? "(set by address)" : ""}</label>
           <select value={effOmrade} disabled={!!gataInfo} onChange={e => setOmrade(e.target.value)} style={{ ...inp, opacity: gataInfo ? 0.6 : 1 }}>
             {OMRADEN.map(o => <option key={o}>{o}</option>)}
           </select>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 15, color: "#c9b900" }}>Living area (m²)</label>
+          <label style={{ fontSize: 14, color: "#c9b900" }}>Living area (m²)</label>
           <input type="text" inputMode="decimal" placeholder="28" value={ytaStr} onChange={e => setYtaStr(e.target.value)} style={inp} />
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 15, color: "#c9b900" }}>Asking price (SEK)</label>
+          <label style={{ fontSize: 14, color: "#c9b900" }}>Asking price (SEK)</label>
           <input type="number" inputMode="numeric" value={utropStr} onChange={e => setUtropStr(e.target.value)} style={inp} />
           <div style={{ height: 8 }} />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             <div>
-              <label style={{ fontSize: 15, color: "#c9b900" }}>Interest rate (%)</label>
+              <label style={{ fontSize: 14, color: "#c9b900" }}>Interest rate (%)</label>
               <input type="text" inputMode="decimal" placeholder="3.5" value={rantaStr} onChange={e => setRantaStr(e.target.value)} style={inp} />
-              <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
-                {["1.5", "2.5", "3.0", "3.5", "4.0", "5.0"].map(v => (
-                  <span key={v} className="hb-more" style={{ fontSize: 13, color: rantaStr === v ? "#ffdd00" : "#f2f2f2", borderColor: rantaStr === v ? "rgba(255,221,0,0.5)" : "rgba(255,255,255,0.15)", background: rantaStr === v ? "rgba(255,221,0,0.12)" : "rgba(255,255,255,0.08)", padding: "2px 10px" }} onClick={() => setRantaStr(v)}>{v.replace(".", ",")}%</span>
-                ))}
-              </div>
             </div>
             <div>
-              <label style={{ fontSize: 15, color: "#c9b900" }}>Amortisation (%)</label>
+              <label style={{ fontSize: 14, color: "#c9b900" }}>Amortisation (%)</label>
               <input type="text" inputMode="decimal" placeholder="2" value={amortStr} onChange={e => setAmortStr(e.target.value)} style={inp} />
-              <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
-                {["1", "2", "3", "4"].map(v => (
-                  <span key={v} className="hb-more" style={{ fontSize: 13, color: amortStr === v ? "#ffdd00" : "#f2f2f2", borderColor: amortStr === v ? "rgba(255,221,0,0.5)" : "rgba(255,255,255,0.15)", background: amortStr === v ? "rgba(255,221,0,0.12)" : "rgba(255,255,255,0.08)", padding: "2px 10px" }} onClick={() => setAmortStr(v)}>{v}%</span>
-                ))}
-              </div>
             </div>
           </div>
         </Card>
@@ -13185,16 +13175,16 @@ export default function App() {
           <div style={{ marginTop: 8, fontSize: 22, fontWeight: 600, color: edge > 3 ? "#ffdd00" : edge < -3 ? "#ff6b5e" : "#a0a0a0" }}>
             {edge > 0 ? "+" : ""}{edge.toFixed(1)}% vs asking price
           </div>
-          <div style={{ marginTop: 8, fontSize: 15, color: "#a0a0a0" }}>
+          <div style={{ marginTop: 8, fontSize: 14, color: "#a0a0a0" }}>
             Area trend since 2025Q2: {trendRows.dev > 0 ? "+" : ""}{trendRows.dev.toFixed(1)}% (median SEK/m² per quarter: {trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | ")})
           </div>
-          <div style={{ marginTop: 8, fontSize: 15, color: "#a0a0a0" }}>
+          <div style={{ marginTop: 8, fontSize: 14, color: "#a0a0a0" }}>
             At 85% loan-to-value: monthly cost approx. {kr(fin.pay)} (rate {(ranta * 100).toFixed(1)}%, amortisation {(amortPct * 100).toFixed(1)}%, 30-year annuity)
           </div>
         </Card>
 
         <Card title="Top Opportunities — for sale (all areas)">
-          <table style={{ width: "100%", fontSize: 15, borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", fontSize: 14, borderCollapse: "collapse" }}>
             <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Address</th><th>Rooms</th><th>Asking</th><th>Model</th><th>Edge</th></tr></thead>
             <tbody>
               {rankAll.slice(0, 10).map((r, i) => (
@@ -13212,10 +13202,10 @@ export default function App() {
         </Card>
 
         <Card title="Latest Sales (10) — all areas">
-          <div style={{ marginBottom: 8, fontSize: 15, color: "#a0a0a0" }}>
+          <div style={{ marginBottom: 8, fontSize: 14, color: "#a0a0a0" }}>
             Model error vs closing price ({compsAll.length} objects, studios and one-bedrooms): mean {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% | std dev {compStd.toFixed(1)} pp (negative = the model overvalues)
           </div>
-          <table style={{ width: "100%", fontSize: 15, borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", fontSize: 14, borderCollapse: "collapse" }}>
             <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Address</th><th>Rooms</th><th>Closing price</th><th>Model</th><th>Error</th><th>Date</th></tr></thead>
             <tbody>
               {compsAll.slice(0, 10).map((c, i) => (
@@ -13232,7 +13222,7 @@ export default function App() {
           </table>
         </Card>
       </div>
-      <div style={{ marginTop: 20, fontSize: 15, color: "#a0a0a0", maxWidth: 1000 }}>
+      <div style={{ marginTop: 20, fontSize: 14, color: "#a0a0a0", maxWidth: 1000 }}>
         <div>
           Last updated: {CALIB._date}. Values are frozen at this date; click below for the current market and adjust manually as needed.
         </div>
