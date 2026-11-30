@@ -15100,8 +15100,10 @@ function App() {
   const [rum, setRum] = useState(1);
   const [omrade, setOmrade] = useState("Vasastan");
   const [adress, setAdress] = useState("");
-  const [yta, setYta] = useState(28);
-  const [utrop, setUtrop] = useState(3500000);
+  const [ytaStr, setYtaStr] = useState("28");
+  const [utropStr, setUtropStr] = useState("3500000");
+  const yta = Math.max(10, parseFloat(ytaStr) || 0) || 28;
+  const utrop = Math.max(0, parseInt(utropStr, 10) || 0);
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
   const rumLabel = rum === 1 ? "ettor" : "tvåor";
   const CALIB = rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
@@ -15118,9 +15120,9 @@ function App() {
     utrop,
     trafik: trafikNiva
   }, MODEL) * (CALIB[effOmrade] || 1), [effOmrade, yta, utrop, rum, trafikNiva]);
-  const edge = 100 * (pred - utrop) / utrop;
+  const edge = utrop > 0 ? 100 * (pred - utrop) / utrop : 0;
   const predKvm = pred / yta;
-  const utropKvm = utrop / yta;
+  const utropKvm = utrop > 0 ? utrop / yta : 0;
   const trendRows = useMemo(() => {
     const t = MODEL.trend[effOmrade] || {};
     const qs = Object.keys(t).sort();
@@ -15263,7 +15265,7 @@ function App() {
     onChange: e => {
       const r = +e.target.value;
       setRum(r);
-      setYta(r === 1 ? 28 : 52);
+      setYtaStr(r === 1 ? "28" : "52");
     },
     style: inp
   }, /*#__PURE__*/React.createElement("option", {
@@ -15300,8 +15302,9 @@ function App() {
     }
   }, "Boarea (m²)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
-    value: yta,
-    onChange: e => setYta(Math.max(10, +e.target.value || 0)),
+    inputMode: "decimal",
+    value: ytaStr,
+    onChange: e => setYtaStr(e.target.value),
     style: inp
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -15314,8 +15317,9 @@ function App() {
     }
   }, "Utropspris (kr)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
-    value: utrop,
-    onChange: e => setUtrop(Math.max(0, +e.target.value || 0)),
+    inputMode: "numeric",
+    value: utropStr,
+    onChange: e => setUtropStr(e.target.value),
     style: inp
   })), /*#__PURE__*/React.createElement(Card, {
     title: "Värdering"
