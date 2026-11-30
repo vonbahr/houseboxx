@@ -6,7 +6,8 @@ Värdering av bostadsrätter (ettor och tvåor) i Stockholms innerstad: Österma
 1. **Skrapa** slutpriser från Booli (MCP `open_url`, Cloudflare blockerar curl):
    `https://www.booli.se/sok/slutpriser?areaIds=115348,115350,115349&objectType=Lägenhet&minRooms=N&maxRooms=N&page=P`
 2. **Träna** GBM-modell per rumstyp: `python3 train_ettor.py` / `train_tvaor.py`
-   Features: living_area, område, månad, områdets median kr/kvm. Target: slutpris.
+   Features: living_area, område, månad, områdets median kr/kvm, trafik (gatans trafikbelastning enligt features/trafik.py: 0 lugn, 1 trafikerad, 2 stor utfartled). Target: slutpris.
+   Trafik-featuren fångar bullerrabatten på stora utfartleder (Valhallavägen m.fl.): utan den övervärderade modellen Valhallavägen systematiskt med ca 12–36%. Se trafik_test.py.
 3. **Ranka** till-salu-objekt per område efter (modellvärde − utrop) / utrop: `rank_ettor.py` / `rank_tvaor.py`
 4. **Dashboard**: React-canvas med rumsval, trend (egen kvartalsmedian, SCB publicerar inte längre bostadsrättsprisindex), jämförelsetransaktioner och till-salu-ranking.
 
@@ -20,6 +21,6 @@ Mellan fulla omskolningar: skrapa sid 1 slutpriser per rumstyp, spara som `data/
 
 ## Noteringar
 - Booli-ytor utan decimal tolkas fel ibland av parsern; skripten korrigerar via `pris / (kr/kvm)` när avvikelsen > 8 000.
-- Modellfel (MAPE test): ettor ca 9%, tvåor ca 11%. Enskilda värden kan avvika ca en miljon; edge över 30% bör kollas mot facit (lack, uppehållsrätt, läge) innan bud.
+- Modellfel (MAPE test): ettor ca 8,5%, tvåor ca 11%. Enskilda värden kan avvika ca en miljon; edge över 30% bör kollas mot facit (lack, uppehållsrätt, läge) innan bud.
 - Amorteringsregler i dashboarden: LTV > 70% → 2%, 50–70% → 1%, < 50% → 0. Driftkostnad är månadsvis.
-- Kalibrering 2026-11-29: ettor Östermalm +4,5%, Vasastan −1,3%, Norrmalm +3,9% (n=1); tvåor Östermalm −2,8%, Vasastan +0,5%, Norrmalm −9,1% (n=1).
+- Kalibrering 2026-11-30 (modell med trafik-feature): ettor Östermalm +2,5%, Vasastan −2,5%, Norrmalm +5,6% (n=1); tvåor Östermalm −2,3%, Vasastan +1,3%, Norrmalm −3,7% (n=1).

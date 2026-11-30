@@ -6,6 +6,7 @@ Output: data/{rum}_calib.json = {"Östermalm": f, "Vasastan": f, "Norrmalm": f, 
 Körning: efter varje ny sid-1-skrap. Canvasen multiplicerar modellpriserna med faktorn.
 """
 import json, statistics, datetime
+from features.trafik import trafik
 
 MONTH_NOW = (datetime.date.today().year - 2025) * 12 + datetime.date.today().month
 
@@ -17,11 +18,11 @@ def norm_area(a):
     if "norrmalm" in a or "city" in a or "centrum" in a: return "Norrmalm"
     return "Vasastan"
 
-def predict(model, omrade, yta):
+def predict(model, omrade, yta, trafik_nivå=0):
     feat = [(f["name"], f["cat"]) for f in model["features"]]
     cats = model["cats"]
     row = {"living_area": yta, "område": omrade, "month": MONTH_NOW,
-           "area_median_px_kvm": model["area_medians"][omrade]}
+           "area_median_px_kvm": model["area_medians"][omrade], "trafik": trafik_nivå}
     x = []
     for name, is_cat in feat:
         v = row.get(name)
@@ -48,7 +49,7 @@ for rum, lo, hi in (("ettor", 10, 90), ("tvaor", 20, 100)):
             yta = round(price / kvm, 1)
         if not (lo <= yta <= hi): continue
         o = norm_area(area)
-        pred = predict(model, o, yta)
+        pred = predict(model, o, yta, trafik(addr))
         if pred <= 0: continue
         errs.setdefault(o, []).append(price / pred - 1)
         ns[o] = ns.get(o, 0) + 1

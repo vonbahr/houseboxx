@@ -1,5 +1,6 @@
 """Ranka till-salu-ettor per område efter modellvärde vs utrop."""
 import json, sys
+from features.trafik import trafik
 sys.path.insert(0, ".")
 def norm_area(a):
     a = (a or "").lower()
@@ -36,7 +37,7 @@ out = []
 for addr, area, utrop, yta in rows:
     o = norm_area(area)
     r = {"living_area": yta, "område": o, "month": MONTH_NOW,
-         "area_median_px_kvm": model["area_medians"][o]}
+         "area_median_px_kvm": model["area_medians"][o], "trafik": trafik(addr)}
     pred = predict(r)
     out.append({"addr": addr, "omrade": o, "utrop": utrop, "yta": yta,
                 "pred": round(pred), "edge": round(100 * (pred - utrop) / utrop, 1),

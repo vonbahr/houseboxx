@@ -4,6 +4,7 @@ from collections import defaultdict
 import sys
 sys.path.insert(0, ".")
 from models.minigbm import GBM
+from features.trafik import trafik
 
 def norm_area(a):
     a = (a or "").lower()
@@ -47,13 +48,13 @@ med = {o: statistics.median([r["price"] / r["yta"] for r in rows if r["omrade"] 
 def mkrow(r):
     y, m = int(r["date"][:4]), int(r["date"][5:7])
     return {"living_area": r["yta"], "område": r["omrade"], "month": (y - 2025) * 12 + m,
-            "area_median_px_kvm": med[r["omrade"]], "target": r["price"]}
+            "area_median_px_kvm": med[r["omrade"]], "trafik": trafik(r["addr"]), "target": r["price"]}
 feat_rows = [mkrow(r) for r in rows]
 random.Random(7).shuffle(feat_rows)
 n_test = len(feat_rows) // 5
 test, train = feat_rows[:n_test], feat_rows[n_test:]
 
-spec = [("living_area", False), ("område", True), ("month", False), ("area_median_px_kvm", False)]
+spec = [("living_area", False), ("område", True), ("month", False), ("area_median_px_kvm", False), ("trafik", False)]
 g = GBM(n_estimators=200, learning_rate=0.05, max_depth=4, min_samples=6, seed=42)
 g.fit(train, spec)
 
