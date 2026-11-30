@@ -15145,6 +15145,7 @@ function App() {
   const compFels = compsAll.map(c => c.fel).slice().sort((a, b) => a - b);
   const compMedel = compsAll.length ? compsAll.reduce((s, c) => s + c.fel, 0) / compsAll.length : 0;
   const compMedian = compFels.length ? compFels.length % 2 ? compFels[(compFels.length - 1) / 2] : (compFels[compFels.length / 2 - 1] + compFels[compFels.length / 2]) / 2 : 0;
+  const compStd = compFels.length > 1 ? Math.sqrt(compFels.reduce((a, f) => a + (f - compMedel) ** 2, 0) / (compFels.length - 1)) : 0;
   const rankAll = [...RANK_ETTOR.map(r => ({
     ...r,
     rum: 1
@@ -15493,7 +15494,7 @@ function App() {
       fontSize: 15,
       color: "#a0a0a0"
     }
-  }, "Model error vs closing price (", compsAll.length, " objects, studios and one-bedrooms): mean ", compMedel > 0 ? "+" : "", compMedel.toFixed(1), "% | median ", compMedian > 0 ? "+" : "", compMedian.toFixed(1), "% (negative = the model overvalues)"), /*#__PURE__*/React.createElement("table", {
+  }, "Model error vs closing price (", compsAll.length, " objects, studios and one-bedrooms): mean ", compMedel > 0 ? "+" : "", compMedel.toFixed(1), "% | median ", compMedian > 0 ? "+" : "", compMedian.toFixed(1), "% | std dev ", compStd.toFixed(1), " pp (negative = the model overvalues)"), /*#__PURE__*/React.createElement("table", {
     style: {
       width: "100%",
       fontSize: 15,
