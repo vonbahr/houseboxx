@@ -1,6 +1,6 @@
 ---
 name: "houseboxx-valuator"
-title: "Houseboxx Värderare — Ettor och tvåor i innerstaden"
+title: "Houseboxx Valuator — One- and two-room flats in central Stockholm"
 type: "react"
 ---
 
@@ -13012,8 +13012,8 @@ const GATOR = {"Jungfrugatan":[0,0],"Norrbackagatan":[1,0],"Sveavägen":[1,2],"A
 
 const MONTH_NOW = 23; // 2026-11
 
-const fmt = (n) => new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 }).format(Math.round(n));
-const kr = (n) => fmt(n) + " kr";
+const fmt = (n) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(n));
+const kr = (n) => fmt(n) + " SEK";
 
 function predictValue(d, M) {
   const f = {
@@ -13061,11 +13061,14 @@ export default function App() {
   const [adress, setAdress] = useState("");
   const [ytaStr, setYtaStr] = useState("28");
   const [utropStr, setUtropStr] = useState("3500000");
+  const [rantaStr, setRantaStr] = useState("3.5");
+  const [amortStr, setAmortStr] = useState("2");
+  const [showInfo, setShowInfo] = useState(false);
   const yta = Math.max(10, parseFloat(ytaStr) || 0) || 28;
   const utrop = Math.max(0, parseInt(utropStr, 10) || 0);
 
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
-  const rumLabel = rum === 1 ? "ettor" : "tvåor";
+  const rumLabel = rum === 1 ? "studios" : "one-bedrooms";
   const CALIB = rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
 
   const gata = (() => { const m = (adress || "").trim().match(/^([^\d]+?)\s*\d/); return m ? m[1].trim() : null; })();
@@ -13095,77 +13098,91 @@ export default function App() {
     return { ...r, pred, edge: Math.round(100 * (pred - r.utrop) / r.utrop * 10) / 10 };
   }).sort((a, b) => b.edge - a.edge);
 
+  const ranta = Math.max(0, parseFloat(rantaStr) || 0) / 100;
+  const amortPct = Math.max(0, parseFloat(amortStr) || 0) / 100;
   const ltv = (price) => {
     const loan = price * 0.85;
-    const r = 0.035, amort = loan / (price * 0.85) > 0.7 ? 0.02 : 0.01;
     const months = 30 * 12;
-    const m = loan * r / 12;
-    const tot = loan * (1 + r) ** months;
-    const pay = tot * r / 12 / ((1 + r) ** months - 1);
-    return { loan, pay: pay + loan * amort / 12, amort: loan * amort / 12 };
+    const tot = loan * (1 + ranta) ** months;
+    const pay = ranta > 0 ? tot * ranta / 12 / ((1 + ranta) ** months - 1) : loan / months;
+    return { loan, pay: pay + loan * amortPct / 12, amort: loan * amortPct / 12 };
   };
   const fin = ltv(pred);
 
   return (
-    <div style={{ fontFamily: "system-ui, sans-serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
+    <div className="hb-pad" style={{ fontFamily: "system-ui, sans-serif", background: "#0a0a0a", minHeight: "100vh", padding: 20, color: "#f2f2f2" }}>
       <div style={{ margin: "0 0 4px", display: "flex", alignItems: "baseline", gap: 10 }}>
-        <div style={{ fontWeight: 800, fontSize: 30, letterSpacing: "0.02em", color: "#ffdd00", fontFamily: "Arial, Helvetica, sans-serif" }}>
+        <div className="hb-title" style={{ fontWeight: 800, fontSize: 30, letterSpacing: "0.02em", color: "#ffdd00", fontFamily: "Arial, Helvetica, sans-serif" }}>
           H<span>O</span>US<span style={{ display: "inline-block", transform: "rotate(-20deg)" }}>E</span>BOXX
         </div>
         <div style={{ fontWeight: 600, fontSize: 15, letterSpacing: "0.28em", color: "#f2f2f2", textTransform: "uppercase" }}>
-          Värderare
+          Valuator
         </div>
       </div>
       <div style={{ color: "#a0a0a0", marginBottom: 16, fontSize: 14 }}>
-        Ettor och tvåor i Östermalm, Vasastan och Norrmalm. Vald modell tränad på {MODEL.n} sålda {rumLabel} ({MODEL.range[0]} till {MODEL.range[1]}), testfel ca {rum === 1 ? 8.5 : 11}%. Features: boarea, område, säljemånad, områdets medianpris och gatans trafikbelastning. Trafikfeaturen fångar bullerrabatten på stora utfartleder som Valhallavägen och Sveavägen. Kalibreras mot de senaste försäljningarna per område. Skriv in en exakt adress i värderaren: gatan är hårdkodad mot område och trafiknivå, okända gator räknas som lugna. SCB publicerar inte längre bostadsrättsprisindex, därför används den egna transaktionsdatans kvartalsmedian.
+        One- and two-room flats in Östermalm, Vasastan and Norrmalm. Model trained on {MODEL.n} sold {rumLabel} ({MODEL.range[0]} to {MODEL.range[1]}), test error approx. {rum === 1 ? 8.5 : 11}%.{" "}
+        <span className="hb-info" style={{ color: "#ffdd00", cursor: "pointer" }} onClick={() => setShowInfo(!showInfo)}>{showInfo ? "Show less" : "Read more"}</span>
+        {showInfo && <span> Features: living area, area, sale month, area median price per m² and street traffic level. The traffic feature captures the noise discount on major arterial roads such as Valhallavägen and Sveavägen. Calibrated against the latest sales per area. Type an exact street address: the street is hard-coded to area and traffic level, unknown streets are treated as quiet. SCB no longer publishes a condominium price index, so the quarterly median of our own transaction data is used.</span>}
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 1000 }}>
-        <Card title="Indata">
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Gatuadress</label>
-          <input type="text" value={adress} placeholder="t.ex. Valhallavägen 100" onChange={e => { const v = e.target.value; setAdress(v); const m = v.trim().match(/^([^\d]+?)\s*\d/); const gi = m ? GATOR[m[1].trim()] : null; if (gi) setOmrade(OMRADEN[gi[0]]); }} style={inp} />
+      <style>{`@media (max-width: 760px){.hb-grid{grid-template-columns:1fr !important}.hb-pad{padding:12px !important}.hb-title{font-size:24px !important}.hb-info{display:block}}`}</style>
+      <div className="hb-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, maxWidth: 1000 }}>
+        <Card title="Input">
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Street address</label>
+          <input type="text" value={adress} placeholder="e.g. Valhallavägen 100" onChange={e => { const v = e.target.value; setAdress(v); const m = v.trim().match(/^([^\d]+?)\s*\d/); const gi = m ? GATOR[m[1].trim()] : null; if (gi) setOmrade(OMRADEN[gi[0]]); }} style={inp} />
           <div style={{ height: 4 }} />
           <div style={{ fontSize: 12, color: gataInfo ? "#c9b900" : "#8a8a8a" }}>
-            {gataInfo ? `Igenkänd: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "stor utfartled" : gataInfo[1] === 1 ? "trafikerad gata" : "lugn gata"}` : adress ? "Okänd gata: område väljs manuellt och gatan räknas som lugn" : "Skriv gatunamn med gatunummer, t.ex. Valhallavägen 100"}
+            {gataInfo ? `Recognised: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "major arterial road" : gataInfo[1] === 1 ? "busy street" : "quiet street"}` : adress ? "Unknown street: area is set manually and the street is treated as quiet" : "Enter street name with number, e.g. Valhallavägen 100"}
           </div>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Antal rum</label>
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Rooms</label>
           <select value={rum} onChange={e => { const r = +e.target.value; setRum(r); setYtaStr(r === 1 ? "28" : "52"); }} style={inp}>
-            <option value={1}>1 rum (etta)</option>
-            <option value={2}>2 rum (tvåa)</option>
+            <option value={1}>1 room (studio)</option>
+            <option value={2}>2 rooms (one-bedroom)</option>
           </select>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Område {gataInfo ? "(sätts av adressen)" : ""}</label>
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Area {gataInfo ? "(set by address)" : ""}</label>
           <select value={effOmrade} disabled={!!gataInfo} onChange={e => setOmrade(e.target.value)} style={{ ...inp, opacity: gataInfo ? 0.6 : 1 }}>
             {OMRADEN.map(o => <option key={o}>{o}</option>)}
           </select>
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Boarea (m²)</label>
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Living area (m²)</label>
           <input type="number" inputMode="decimal" value={ytaStr} onChange={e => setYtaStr(e.target.value)} style={inp} />
           <div style={{ height: 8 }} />
-          <label style={{ fontSize: 13, color: "#c9b900" }}>Utropspris (kr)</label>
+          <label style={{ fontSize: 13, color: "#c9b900" }}>Asking price (SEK)</label>
           <input type="number" inputMode="numeric" value={utropStr} onChange={e => setUtropStr(e.target.value)} style={inp} />
+          <div style={{ height: 8 }} />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div>
+              <label style={{ fontSize: 13, color: "#c9b900" }}>Interest rate (%)</label>
+              <input type="number" inputMode="decimal" step="0.1" value={rantaStr} onChange={e => setRantaStr(e.target.value)} style={inp} />
+            </div>
+            <div>
+              <label style={{ fontSize: 13, color: "#c9b900" }}>Amortisation (%)</label>
+              <input type="number" inputMode="decimal" step="0.1" value={amortStr} onChange={e => setAmortStr(e.target.value)} style={inp} />
+            </div>
+          </div>
         </Card>
 
-        <Card title="Värdering">
+        <Card title="Valuation">
           <div style={{ fontSize: 28, fontWeight: 700 }}>{kr(pred)}</div>
-          <div style={{ color: "#a0a0a0", fontSize: 14 }}>{fmt(predKvm)} kr/m² (modell) mot {fmt(utropKvm)} kr/m² (utrop)</div>
+          <div style={{ color: "#a0a0a0", fontSize: 14 }}>{fmt(predKvm)} SEK/m² (model) vs {fmt(utropKvm)} SEK/m² (asking)</div>
           <div style={{ marginTop: 8, fontSize: 20, fontWeight: 600, color: edge > 3 ? "#ffdd00" : edge < -3 ? "#ff6b5e" : "#a0a0a0" }}>
-            {edge > 0 ? "+" : ""}{edge.toFixed(1)}% vs utrop
+            {edge > 0 ? "+" : ""}{edge.toFixed(1)}% vs asking price
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Kalibrering mot senaste försäljningar: x{CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1} ({CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0}%)
+            Calibration against latest sales: x{CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1} ({CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0}%)
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Områdets trend sedan 2025K2: {trendRows.dev > 0 ? "+" : ""}{trendRows.dev.toFixed(1)}% (median kr/m² per kvartal: {trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | ")})
+            Area trend since 2025Q2: {trendRows.dev > 0 ? "+" : ""}{trendRows.dev.toFixed(1)}% (median SEK/m² per quarter: {trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | ")})
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Vid 85% belåning: månadskostnad ca {kr(fin.pay)} (ränta 3,5%, amortering 2%)
+            At 85% loan-to-value: monthly cost approx. {kr(fin.pay)} (rate {(ranta * 100).toFixed(1)}%, amortisation {(amortPct * 100).toFixed(1)}%, 30-year annuity)
           </div>
         </Card>
 
-        <Card title="Topp Chanser — till salu (alla områden)">
+        <Card title="Top Opportunities — for sale (all areas)">
           <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Rum</th><th>Utrop</th><th>Modell</th><th>Edge</th></tr></thead>
+            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Address</th><th>Rooms</th><th>Asking</th><th>Model</th><th>Edge</th></tr></thead>
             <tbody>
               {rankAll.slice(0, 10).map((r, i) => (
                 <tr key={i} style={{ borderTop: "1px solid #2a2a2a" }}>
@@ -13176,17 +13193,17 @@ export default function App() {
                   <td style={{ color: r.edge > 3 ? "#ffdd00" : r.edge < -3 ? "#ff6b5e" : "#a0a0a0", fontWeight: 600 }}>{r.edge > 0 ? "+" : ""}{r.edge}%</td>
                 </tr>
               ))}
-              {rankAll.length === 0 && <tr><td colSpan={5}>Inga objekt till salu just nu.</td></tr>}
+              {rankAll.length === 0 && <tr><td colSpan={5}>No objects for sale right now.</td></tr>}
             </tbody>
           </table>
         </Card>
 
-        <Card title="Senaste sålda (10) — alla områden">
+        <Card title="Latest Sales (10) — all areas">
           <div style={{ marginBottom: 8, fontSize: 13, color: "#a0a0a0" }}>
-            Modellfel vs slutpris ({compsAll.length} objekt, ettor och tvåor): medel {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% (negativt = modellen övervärderar)
+            Model error vs closing price ({compsAll.length} objects, studios and one-bedrooms): mean {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% (negative = the model overvalues)
           </div>
           <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Adress</th><th>Rum</th><th>Slutpris</th><th>Modell</th><th>Fel</th><th>Datum</th></tr></thead>
+            <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Address</th><th>Rooms</th><th>Closing price</th><th>Model</th><th>Error</th><th>Date</th></tr></thead>
             <tbody>
               {compsAll.slice(0, 10).map((c, i) => (
                 <tr key={i} style={{ borderTop: "1px solid #2a2a2a" }}>
@@ -13204,14 +13221,14 @@ export default function App() {
       </div>
       <div style={{ marginTop: 20, fontSize: 13, color: "#a0a0a0", maxWidth: 1000 }}>
         <div>
-          Senast uppdaterad: träning {MODEL.range[1]} ({MODEL.n} sålda {rumLabel}), kalibrering {CALIB._date}. Värden är frysta till detta datum; klicka nedan för aktuell marknad och justera manuellt vid behov.
+          Last updated: training {MODEL.range[1]} ({MODEL.n} sold {rumLabel}), calibration {CALIB._date}. Values are frozen at this date; click below for the current market and adjust manually as needed.
         </div>
         <div style={{ marginTop: 6, display: "flex", gap: 16, flexWrap: "wrap" }}>
           <a href={`https://www.booli.se/sok/slutpriser?areaIds=115348,115350,115349&objectType=L%C3%A4genhet&minRooms=${rum}&maxRooms=${rum}`} target="_blank" rel="noreferrer" style={{ color: "#ffdd00" }}>
-            Booli slutpriser ({rumLabel}) ↗
+            Booli closing prices ({rumLabel}) ↗
           </a>
           <a href={`https://www.booli.se/sok/till-salu?areaIds=115348,115350,115349&objectType=L%C3%A4genhet&minRooms=${rum}&maxRooms=${rum}`} target="_blank" rel="noreferrer" style={{ color: "#ffdd00" }}>
-            Booli till salu ({rumLabel}) ↗
+            Booli for sale ({rumLabel}) ↗
           </a>
         </div>
       </div>
