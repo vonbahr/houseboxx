@@ -13063,7 +13063,6 @@ export default function App() {
   const [utropStr, setUtropStr] = useState("3500000");
   const [rantaStr, setRantaStr] = useState("3.5");
   const [amortStr, setAmortStr] = useState("2");
-  const [showInfo, setShowInfo] = useState(false);
   const num = (x) => parseFloat(String(x == null ? "" : x).trim().replace(",", ".")) || 0;
   const yta = Math.max(10, num(ytaStr)) || 28;
   const utrop = Math.max(0, parseInt(String(utropStr).replace(/[\s,.]/g, ""), 10) || 0);
@@ -13120,11 +13119,6 @@ export default function App() {
         <div style={{ fontWeight: 600, fontSize: 15, letterSpacing: "0.28em", color: "#f2f2f2", textTransform: "uppercase" }}>
           Valuator
         </div>
-      </div>
-      <div style={{ color: "#a0a0a0", marginBottom: 16, fontSize: 14 }}>
-        One- and two-room flats in Östermalm, Vasastan and Norrmalm. Model trained on {MODEL.n} sold {rumLabel} ({MODEL.range[0]} to {MODEL.range[1]}), test error approx. {rum === 1 ? 8.5 : 11}%.{" "}
-        <span className="hb-info"><span className="hb-more" style={{ color: "#ffdd00" }} onClick={() => setShowInfo(!showInfo)}>{showInfo ? "Show less" : "Read more"}</span></span>
-        {showInfo && <div className="hb-more-box">Features: living area, area, sale month, area median price per m² and street traffic level. The traffic feature captures the noise discount on major arterial roads such as Valhallavägen and Sveavägen. Calibrated against the latest sales per area. Type an exact street address: the street is hard-coded to area and traffic level, unknown streets are treated as quiet. SCB no longer publishes a condominium price index, so the quarterly median of our own transaction data is used.</div>}
       </div>
       <style>{`
 .hb-pad{background:radial-gradient(700px circle at 8% -5%,rgba(255,221,0,0.07),transparent 45%),radial-gradient(700px circle at 95% 15%,rgba(90,130,255,0.09),transparent 45%),#0a0a0a;background-attachment:fixed}
@@ -13192,9 +13186,6 @@ export default function App() {
             {edge > 0 ? "+" : ""}{edge.toFixed(1)}% vs asking price
           </div>
           <div style={{ marginTop: 8, fontSize: 15, color: "#a0a0a0" }}>
-            Calibration against latest sales: x{CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1} ({CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0}%)
-          </div>
-          <div style={{ marginTop: 8, fontSize: 15, color: "#a0a0a0" }}>
             Area trend since 2025Q2: {trendRows.dev > 0 ? "+" : ""}{trendRows.dev.toFixed(1)}% (median SEK/m² per quarter: {trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | ")})
           </div>
           <div style={{ marginTop: 8, fontSize: 15, color: "#a0a0a0" }}>
@@ -13242,9 +13233,6 @@ export default function App() {
         </Card>
       </div>
       <div style={{ marginTop: 20, fontSize: 15, color: "#a0a0a0", maxWidth: 1000 }}>
-        <div>
-          Last updated: training {MODEL.range[1]} ({MODEL.n} sold {rumLabel}), calibration {CALIB._date}. Values are frozen at this date; click below for the current market and adjust manually as needed.
-        </div>
         <div style={{ marginTop: 6, display: "flex", gap: 16, flexWrap: "wrap" }}>
           <a href={`https://www.booli.se/sok/slutpriser?areaIds=115348,115350,115349&objectType=L%C3%A4genhet&minRooms=${rum}&maxRooms=${rum}`} target="_blank" rel="noreferrer" style={{ color: "#ffdd00" }}>
             Booli closing prices ({rumLabel}) ↗
