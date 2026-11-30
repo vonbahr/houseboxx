@@ -13059,8 +13059,10 @@ export default function App() {
   const [rum, setRum] = useState(1);
   const [omrade, setOmrade] = useState("Vasastan");
   const [adress, setAdress] = useState("");
-  const [yta, setYta] = useState(28);
-  const [utrop, setUtrop] = useState(3500000);
+  const [ytaStr, setYtaStr] = useState("28");
+  const [utropStr, setUtropStr] = useState("3500000");
+  const yta = Math.max(10, parseFloat(ytaStr) || 0) || 28;
+  const utrop = Math.max(0, parseInt(utropStr, 10) || 0);
 
   const MODEL = rum === 1 ? MODEL_ETTOR : MODEL_TVAOR;
   const rumLabel = rum === 1 ? "ettor" : "tvåor";
@@ -13072,9 +13074,9 @@ export default function App() {
   const effOmrade = gataInfo ? OMRADEN[gataInfo[0]] : omrade;
 
   const pred = useMemo(() => predictValue({ omrade: effOmrade, yta, utrop, trafik: trafikNiva }, MODEL) * (CALIB[effOmrade] || 1), [effOmrade, yta, utrop, rum, trafikNiva]);
-  const edge = 100 * (pred - utrop) / utrop;
+  const edge = utrop > 0 ? 100 * (pred - utrop) / utrop : 0;
   const predKvm = pred / yta;
-  const utropKvm = utrop / yta;
+  const utropKvm = utrop > 0 ? utrop / yta : 0;
 
   const trendRows = useMemo(() => {
     const t = MODEL.trend[effOmrade] || {};
@@ -13127,7 +13129,7 @@ export default function App() {
           </div>
           <div style={{ height: 8 }} />
           <label style={{ fontSize: 13, color: "#c9b900" }}>Antal rum</label>
-          <select value={rum} onChange={e => { const r = +e.target.value; setRum(r); setYta(r === 1 ? 28 : 52); }} style={inp}>
+          <select value={rum} onChange={e => { const r = +e.target.value; setRum(r); setYtaStr(r === 1 ? "28" : "52"); }} style={inp}>
             <option value={1}>1 rum (etta)</option>
             <option value={2}>2 rum (tvåa)</option>
           </select>
@@ -13138,10 +13140,10 @@ export default function App() {
           </select>
           <div style={{ height: 8 }} />
           <label style={{ fontSize: 13, color: "#c9b900" }}>Boarea (m²)</label>
-          <input type="number" value={yta} onChange={e => setYta(Math.max(10, +e.target.value || 0))} style={inp} />
+          <input type="number" inputMode="decimal" value={ytaStr} onChange={e => setYtaStr(e.target.value)} style={inp} />
           <div style={{ height: 8 }} />
           <label style={{ fontSize: 13, color: "#c9b900" }}>Utropspris (kr)</label>
-          <input type="number" value={utrop} onChange={e => setUtrop(Math.max(0, +e.target.value || 0))} style={inp} />
+          <input type="number" inputMode="numeric" value={utropStr} onChange={e => setUtropStr(e.target.value)} style={inp} />
         </Card>
 
         <Card title="Värdering">
