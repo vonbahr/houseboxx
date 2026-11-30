@@ -15076,7 +15076,7 @@ function Card({
     style: {
       fontWeight: 700,
       marginBottom: 8,
-      fontSize: 15,
+      fontSize: 17,
       color: "#ffdd00",
       textTransform: "uppercase",
       letterSpacing: "0.04em"
@@ -15085,12 +15085,12 @@ function Card({
 }
 const inp = {
   width: "100%",
-  padding: 8,
-  borderRadius: 8,
+  padding: 10,
+  borderRadius: 10,
   border: "1px solid #3a3a3a",
   background: "#0d0d0d",
   color: "#f2f2f2",
-  fontSize: 14,
+  fontSize: 16,
   boxSizing: "border-box"
 };
 function App() {
@@ -15250,7 +15250,7 @@ function App() {
     title: "Input"
   }, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Street address"), /*#__PURE__*/React.createElement("input", {
@@ -15271,7 +15271,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 14,
       color: gataInfo ? "#c9b900" : "#8a8a8a"
     }
   }, gataInfo ? `Recognised: ${gata}, ${effOmrade}, ${gataInfo[1] === 2 ? "major arterial road" : gataInfo[1] === 1 ? "busy street" : "quiet street"}` : adress ? "Unknown street: area is set manually and the street is treated as quiet" : "Enter street name with number, e.g. Valhallavägen 100"), /*#__PURE__*/React.createElement("div", {
@@ -15280,7 +15280,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Rooms"), /*#__PURE__*/React.createElement("select", {
@@ -15301,7 +15301,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Area ", gataInfo ? "(set by address)" : ""), /*#__PURE__*/React.createElement("select", {
@@ -15320,12 +15320,13 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Living area (m²)"), /*#__PURE__*/React.createElement("input", {
-    type: "number",
+    type: "text",
     inputMode: "decimal",
+    placeholder: "28",
     value: ytaStr,
     onChange: e => setYtaStr(e.target.value),
     style: inp
@@ -15335,7 +15336,7 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Asking price (SEK)"), /*#__PURE__*/React.createElement("input", {
@@ -15356,25 +15357,25 @@ function App() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Interest rate (%)"), /*#__PURE__*/React.createElement("input", {
-    type: "number",
+    type: "text",
     inputMode: "decimal",
-    step: "0.1",
+    placeholder: "3.5",
     value: rantaStr,
     onChange: e => setRantaStr(e.target.value),
     style: inp
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: 13,
+      fontSize: 15,
       color: "#c9b900"
     }
   }, "Amortisation (%)"), /*#__PURE__*/React.createElement("input", {
-    type: "number",
+    type: "text",
     inputMode: "decimal",
-    step: "0.1",
+    placeholder: "2",
     value: amortStr,
     onChange: e => setAmortStr(e.target.value),
     style: inp
@@ -15382,7 +15383,7 @@ function App() {
     title: "Valuation"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 28,
+      fontSize: 32,
       fontWeight: 700
     }
   }, kr(pred)), /*#__PURE__*/React.createElement("div", {
@@ -15393,26 +15394,26 @@ function App() {
   }, fmt(predKvm), " SEK/m² (model) vs ", fmt(utropKvm), " SEK/m² (asking)"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 20,
+      fontSize: 22,
       fontWeight: 600,
       color: edge > 3 ? "#ffdd00" : edge < -3 ? "#ff6b5e" : "#a0a0a0"
     }
   }, edge > 0 ? "+" : "", edge.toFixed(1), "% vs asking price"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 13,
+      fontSize: 15,
       color: "#a0a0a0"
     }
   }, "Calibration against latest sales: x", CALIB[effOmrade] ? CALIB[effOmrade].toFixed(3) : 1, " (", CALIB[effOmrade] ? ((CALIB[effOmrade] - 1) * 100).toFixed(1) : 0, "%)"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 13,
+      fontSize: 15,
       color: "#a0a0a0"
     }
   }, "Area trend since 2025Q2: ", trendRows.dev > 0 ? "+" : "", trendRows.dev.toFixed(1), "% (median SEK/m² per quarter: ", trendRows.qs.map(q => `${q} ${fmt(trendRows.t[q])}`).join(" | "), ")"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 13,
+      fontSize: 15,
       color: "#a0a0a0"
     }
   }, "At 85% loan-to-value: monthly cost approx. ", kr(fin.pay), " (rate ", (ranta * 100).toFixed(1), "%, amortisation ", (amortPct * 100).toFixed(1), "%, 30-year annuity)")), /*#__PURE__*/React.createElement(Card, {
@@ -15420,7 +15421,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("table", {
     style: {
       width: "100%",
-      fontSize: 13,
+      fontSize: 15,
       borderCollapse: "collapse"
     }
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
@@ -15453,13 +15454,13 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 8,
-      fontSize: 13,
+      fontSize: 15,
       color: "#a0a0a0"
     }
   }, "Model error vs closing price (", compsAll.length, " objects, studios and one-bedrooms): mean ", compMedel > 0 ? "+" : "", compMedel.toFixed(1), "% | median ", compMedian > 0 ? "+" : "", compMedian.toFixed(1), "% (negative = the model overvalues)"), /*#__PURE__*/React.createElement("table", {
     style: {
       width: "100%",
-      fontSize: 13,
+      fontSize: 15,
       borderCollapse: "collapse"
     }
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
@@ -15488,7 +15489,7 @@ function App() {
   }, c.fel > 0 ? "+" : "", c.fel.toFixed(1), "%"), /*#__PURE__*/React.createElement("td", null, c.d))))))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
-      fontSize: 13,
+      fontSize: 15,
       color: "#a0a0a0",
       maxWidth: 1000
     }
