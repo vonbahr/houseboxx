@@ -13166,10 +13166,20 @@ export default function App() {
             <div>
               <label style={{ fontSize: 15, color: "#c9b900" }}>Interest rate (%)</label>
               <input type="text" inputMode="decimal" placeholder="3.5" value={rantaStr} onChange={e => setRantaStr(e.target.value)} style={inp} />
+              <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
+                {["1.5", "2.5", "3.0", "3.5", "4.0", "5.0"].map(v => (
+                  <span key={v} className="hb-more" style={{ fontSize: 13, color: rantaStr === v ? "#ffdd00" : "#f2f2f2", borderColor: rantaStr === v ? "rgba(255,221,0,0.5)" : "rgba(255,255,255,0.15)", background: rantaStr === v ? "rgba(255,221,0,0.12)" : "rgba(255,255,255,0.08)", padding: "2px 10px" }} onClick={() => setRantaStr(v)}>{v.replace(".", ",")}%</span>
+                ))}
+              </div>
             </div>
             <div>
               <label style={{ fontSize: 15, color: "#c9b900" }}>Amortisation (%)</label>
               <input type="text" inputMode="decimal" placeholder="2" value={amortStr} onChange={e => setAmortStr(e.target.value)} style={inp} />
+              <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
+                {["1", "2", "3", "4"].map(v => (
+                  <span key={v} className="hb-more" style={{ fontSize: 13, color: amortStr === v ? "#ffdd00" : "#f2f2f2", borderColor: amortStr === v ? "rgba(255,221,0,0.5)" : "rgba(255,255,255,0.15)", background: amortStr === v ? "rgba(255,221,0,0.12)" : "rgba(255,255,255,0.08)", padding: "2px 10px" }} onClick={() => setAmortStr(v)}>{v}%</span>
+                ))}
+              </div>
             </div>
           </div>
         </Card>
