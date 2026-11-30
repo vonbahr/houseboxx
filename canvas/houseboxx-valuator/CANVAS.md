@@ -13093,6 +13093,7 @@ export default function App() {
   const compFels = compsAll.map(c => c.fel).slice().sort((a, b) => a - b);
   const compMedel = compsAll.length ? compsAll.reduce((s, c) => s + c.fel, 0) / compsAll.length : 0;
   const compMedian = compFels.length ? (compFels.length % 2 ? compFels[(compFels.length - 1) / 2] : (compFels[compFels.length / 2 - 1] + compFels[compFels.length / 2]) / 2) : 0;
+  const compStd = compFels.length > 1 ? Math.sqrt(compFels.reduce((a, f) => a + (f - compMedel) ** 2, 0) / (compFels.length - 1)) : 0;
   const rankAll = [...RANK_ETTOR.map(r => ({ ...r, rum: 1 })), ...RANK_TVAOR.map(r => ({ ...r, rum: 2 }))].map(r => {
     const C = r.rum === 1 ? CALIB_ETTOR : CALIB_TVAOR;
     const pred = Math.round(r.pred * (C[r.omrade] || 1));
@@ -13221,7 +13222,7 @@ export default function App() {
 
         <Card title="Latest Sales (10) — all areas">
           <div style={{ marginBottom: 8, fontSize: 15, color: "#a0a0a0" }}>
-            Model error vs closing price ({compsAll.length} objects, studios and one-bedrooms): mean {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% (negative = the model overvalues)
+            Model error vs closing price ({compsAll.length} objects, studios and one-bedrooms): mean {compMedel > 0 ? "+" : ""}{compMedel.toFixed(1)}% | median {compMedian > 0 ? "+" : ""}{compMedian.toFixed(1)}% | std dev {compStd.toFixed(1)} pp (negative = the model overvalues)
           </div>
           <table style={{ width: "100%", fontSize: 15, borderCollapse: "collapse" }}>
             <thead><tr style={{ textAlign: "left", color: "#a0a0a0" }}><th>Address</th><th>Rooms</th><th>Closing price</th><th>Model</th><th>Error</th><th>Date</th></tr></thead>
