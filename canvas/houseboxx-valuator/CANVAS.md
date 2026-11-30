@@ -13233,6 +13233,9 @@ export default function App() {
         </Card>
       </div>
       <div style={{ marginTop: 20, fontSize: 15, color: "#a0a0a0", maxWidth: 1000 }}>
+        <div>
+          Last updated: {CALIB._date}. Values are frozen at this date; click below for the current market and adjust manually as needed.
+        </div>
         <div style={{ marginTop: 6, display: "flex", gap: 16, flexWrap: "wrap" }}>
           <a href={`https://www.booli.se/sok/slutpriser?areaIds=115348,115350,115349&objectType=L%C3%A4genhet&minRooms=${rum}&maxRooms=${rum}`} target="_blank" rel="noreferrer" style={{ color: "#ffdd00" }}>
             Booli closing prices ({rumLabel}) ↗
